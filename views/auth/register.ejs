@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Реєстрація пацієнта</h1>
+
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/register">
+        <label>Прізвище *</label>
+        <input type="text" name="lastName" value="<%= data.lastName || '' %>" maxlength="100" required>
+
+        <label>Імʼя *</label>
+        <input type="text" name="firstName" value="<%= data.firstName || '' %>" maxlength="100" required>
+
+        <label>По батькові</label>
+        <input type="text" name="middleName" value="<%= data.middleName || '' %>" maxlength="100">
+
+        <div class="row">
+            <div>
+                <label>Дата народження *</label>
+                <input type="date" name="birthDate" value="<%= data.birthDate || '' %>" required>
+            </div>
+            <div>
+                <label>Стать</label>
+                <select name="gender">
+                    <option value="">-</option>
+                    <option value="M" <%= data.gender === 'M' ? 'selected' : '' %>>Чоловіча</option>
+                    <option value="F" <%= data.gender === 'F' ? 'selected' : '' %>>Жіноча</option>
+                </select>
+            </div>
+        </div>
+
+        <label>РНОКПП (ідентифікаційний код)</label>
+        <input type="text" name="rnokpp" maxlength="10" value="<%= data.rnokpp || '' %>" placeholder="10 цифр, якщо є">
+
+        <label>Телефон *</label>
+        <input type="text" name="phone" placeholder="+380..." value="<%= data.phone || '' %>" required>
+
+        <label>Email (логін) *</label>
+        <input type="email" name="email" value="<%= data.email || '' %>" required>
+
+        <label>Адреса</label>
+        <input type="text" name="address" value="<%= data.address || '' %>" maxlength="300">
+
+        <label>Пароль (мінімум 8 символів) *</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <label>Повторіть пароль *</label>
+        <input type="password" name="password2" minlength="8" required>
+
+        <label class="check">
+            <input type="checkbox" name="consent" value="1">
+            Даю згоду на обробку персональних даних (Закон України «Про захист персональних даних»)
+        </label>
+
+        <button type="submit" class="btn">Зареєструватися</button>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Електронна реєстратура</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="top">
+    <div class="top-inner">
+        <a href="/" class="logo"><span class="logo-cross">+</span> Електронна реєстратура</a>
+        <nav class="menu">
+            <% if (!user) { %>
+                <a href="/">Головна</a>
+                <a href="/slots">Вільний час</a>
+            <% } else { %>
+                <% if (user.roles.includes('SYSTEM_ADMIN')) { %>
+                    <a href="/admin/users">Користувачі</a>
+                    <a href="/admin/hospitals">Лікарні</a>
+                    <a href="/admin/audit">Журнал аудиту</a>
+                <% } %>
+                <% if (user.roles.includes('HOSPITAL_ADMIN')) { %>
+                    <a href="/monitor">Моніторинг</a>
+                    <a href="/reports">Звіти</a>
+                <% } %>
+                <% if (user.roles.includes('REGISTRAR')) { %>
+                    <a href="/registry">Картотека</a>
+                    <a href="/registry/day">Записи на день</a>
+                    <a href="/registry/schedule">Розклад лікарів</a>
+                <% } %>
+                <% if (user.roles.includes('DOCTOR')) { %>
+                    <a href="/doctor">Мій розклад</a>
+                <% } %>
+                <% if (user.roles.includes('PATIENT')) { %>
+                    <a href="/slots">Записатися</a>
+                    <a href="/my">Мої записи</a>
+                <% } %>
+            <% } %>
+        </nav>
+        <div class="user-box">
+            <% if (user) { %>
+                <span class="user-name"><%= user.name %></span>
+                <span class="user-role"><%= user.roleName %><% if (user.hospitalName) { %>, <%= user.hospitalName %><% } %></span>
+                <form action="/logout" method="post" class="inline">
+                    <button type="submit" class="btn-link">Вийти</button>
+                </form>
+            <% } else { %>
+                <a href="/login" class="btn btn-small">Вхід</a>
+                <a href="/register" class="btn btn-small btn-light">Реєстрація</a>
+            <% } %>
+        </div>
+    </div>
+</header>
+<main class="container">

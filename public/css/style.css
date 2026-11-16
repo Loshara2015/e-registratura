@@ -1,0 +1,429 @@
+/* Стилі сайту "Електронна реєстратура" */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #222;
+    background: #eef2f1;
+}
+
+a {
+    color: #1b6b63;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 10px 0 15px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+/* Шапка */
+.top {
+    background: #1b6b63;
+    color: white;
+}
+
+.top-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-cross {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    text-align: center;
+    background: white;
+    color: #c62828;
+    border-radius: 4px;
+    font-size: 22px;
+}
+
+.menu {
+    flex: 1;
+}
+
+.menu a {
+    color: #e0f2f1;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+.menu a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.user-box {
+    text-align: right;
+    font-size: 13px;
+}
+
+.user-name {
+    font-weight: bold;
+    display: block;
+}
+
+.user-role {
+    color: #b2dfdb;
+}
+
+
+a.user-name:hover {
+    text-decoration: underline;
+}
+
+/* Основна частина */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 70vh;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    border: 1px solid #d6dedc;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-box {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.hero {
+    background: white;
+    border-left: 6px solid #1b6b63;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #555;
+}
+
+.steps {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.step {
+    flex: 1;
+    background: #dceeea;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.two-cols {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.two-cols > div {
+    flex: 1;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row > div {
+    flex: 1;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background: #1b6b63;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #14524c;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.btn-light {
+    background: #e0f2f1;
+    color: #1b6b63;
+}
+
+.btn-light:hover {
+    background: #c8e6e3;
+}
+
+.btn-green {
+    background: #2e7d32;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #1b6b63;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+.top .btn-link {
+    color: white;
+}
+
+.red {
+    color: #c62828 !important;
+}
+
+form.inline {
+    display: inline;
+}
+
+/* Форми */
+label {
+    display: block;
+    margin: 10px 0 4px;
+    font-size: 14px;
+}
+
+input[type=text], input[type=email], input[type=password], input[type=date],
+input[type=time], input[type=number], select, textarea {
+    padding: 7px;
+    border: 1px solid #b0bec5;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-box input, .form-box select, .form-box textarea {
+    width: 100%;
+}
+
+.form-box .btn {
+    margin-top: 15px;
+}
+
+label.check {
+    margin: 15px 0;
+}
+
+.form-box label.check input {
+    width: auto;
+}
+
+.filter {
+    background: white;
+    padding: 12px;
+    border: 1px solid #d6dedc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.filter label {
+    display: inline-block;
+    margin: 0 10px 0 0;
+}
+
+.alert {
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.alert-ok {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #a5d6a7;
+}
+
+/* Таблиці */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 20px;
+}
+
+.table th {
+    background: #dceeea;
+    text-align: left;
+    padding: 8px;
+    border: 1px solid #c5d6d3;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 8px;
+    border: 1px solid #dde5e3;
+    vertical-align: top;
+}
+
+.table tr:hover td {
+    background: #f6faf9;
+}
+
+.table.small td {
+    font-size: 13px;
+    padding: 5px;
+}
+
+.table tr.cancelled td {
+    color: #999;
+    text-decoration: line-through;
+}
+
+.table tr.free td {
+    color: #888;
+}
+
+.table tr.warn td {
+    background: #fff3e0;
+}
+
+.info td {
+    padding: 4px 10px 4px 0;
+}
+
+.info td:first-child {
+    color: #666;
+}
+
+.muted {
+    color: #888;
+}
+
+.empty {
+    color: #777;
+    font-style: italic;
+}
+
+/* Статуси записів */
+.status {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    background: #eee;
+}
+
+.st-plan { background: #e3f2fd; color: #0d47a1; }
+.st-arrived { background: #fff8e1; color: #e65100; }
+.st-progress { background: #f3e5f5; color: #6a1b9a; }
+.st-done { background: #e8f5e9; color: #1b5e20; }
+.st-cancel { background: #ffebee; color: #b71c1c; }
+
+/* Вибір слоту при перенесенні */
+.slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.slot {
+    display: inline-block;
+    background: white;
+    border: 1px solid #b0bec5;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Смужка завантаженості */
+.bar {
+    display: inline-block;
+    width: 140px;
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #43a047;
+}
+
+.bar-fill.high {
+    background: #e53935;
+}
+
+.error-page {
+    text-align: center;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.error-page h1 {
+    font-size: 60px;
+    color: #1b6b63;
+    margin: 0;
+}
+
+/* Адаптивність */
+@media (max-width: 800px) {
+    .steps, .two-cols, .row {
+        flex-direction: column;
+    }
+    .table {
+        font-size: 13px;
+    }
+    .user-box {
+        text-align: left;
+    }
+}
+
+@media print {
+    .top, .footer, .filter {
+        display: none;
+    }
+}

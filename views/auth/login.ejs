@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Вхід</h1>
+
+    <% if (locals.message) { %>
+        <div class="alert alert-ok"><%= message %></div>
+    <% } %>
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/login">
+        <label>Email</label>
+        <input type="email" name="email" value="<%= email %>" required>
+
+        <label>Пароль</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn">Увійти</button>
+    </form>
+    <p>Немає облікового запису? <a href="/register">Зареєструватися</a></p>
+</div>
+
+<%- include('../partials/footer') %>
