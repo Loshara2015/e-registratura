@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<h1>Пошук вільного часу</h1>
+
+<form method="get" action="/slots" class="filter">
+    <label>Лікарня
+        <select name="hospitalId">
+            <option value="">-- всі --</option>
+            <% hospitals.forEach(h => { %>
+                <option value="<%= h.HospitalId %>" <%= filter.hospitalId == h.HospitalId ? 'selected' : '' %>><%= h.Name %></option>
+            <% }) %>
+        </select>
+    </label>
+    <label>Спеціальність
+        <select name="specialty">
+            <option value="">-- всі --</option>
+            <% specialties.forEach(s => { %>
+                <option <%= filter.specialty == s.Name ? 'selected' : '' %>><%= s.Name %></option>
+            <% }) %>
+        </select>
+    </label>
+    <label>Дата
+        <input type="date" name="date" value="<%= filter.date %>">
+    </label>
+    <button type="submit" class="btn">Шукати</button>
+    <a href="/slots">Скинути</a>
+</form>
+
+<% if (slots.length === 0) { %>
+    <p class="empty">Вільного часу не знайдено. Спробуйте змінити фільтр.</p>
+<% } else { %>
+    <p>Знайдено: <%= slots.length %><% if (slots.length >= 100) { %> (показано перші 100, уточніть пошук)<% } %></p>
+    <table class="table">
+        <tr>
+            <th>Дата</th>
+            <th>Час</th>
+            <th>Лікар</th>
+            <th>Спеціальність</th>
+            <th>Лікарня / відділення</th>
+            <th>Каб.</th>
+            <th></th>
+        </tr>
+        <% slots.forEach(s => { %>
+        <tr>
+            <td><%= formatDate(s.WorkDate) %></td>
+            <td><%= s.StartTime %> - <%= s.EndTime %></td>
+            <td><%= s.DoctorFullName %></td>
+            <td><%= s.SpecialtyName %></td>
+            <td><%= s.HospitalName %><br><small><%= s.DepartmentName %></small></td>
+            <td><%= s.Cabinet %></td>
+            <td>
+                <% if (!user) { %>
+                    <a href="/login">Увійдіть, щоб записатись</a>
+                <% } else if (user.roles.includes('PATIENT')) { %>
+                    <a href="/book/<%= s.SlotId %>" class="btn btn-small">Записатися</a>
+                <% } %>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+<% } %>
+
+<%- include('partials/footer') %>

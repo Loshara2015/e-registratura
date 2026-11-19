@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="hero">
+    <h1>Запис до лікаря онлайн</h1>
+    <p>Оберіть лікаря та зручний вільний час у муніципальних лікарнях міста. Без черг біля реєстратури.</p>
+    <a href="/slots" class="btn">Знайти вільний час</a>
+    <% if (!user) { %>
+        <a href="/register" class="btn btn-light">Зареєструватися</a>
+    <% } %>
+</div>
+
+<div class="steps">
+    <div class="step"><b>1.</b> Зареєструйтесь або увійдіть</div>
+    <div class="step"><b>2.</b> Оберіть лікарню, спеціальність і час</div>
+    <div class="step"><b>3.</b> Прийдіть на прийом у вказаний час</div>
+</div>
+
+<h2>Лікарні (<%= hospitals.length %>), лікарів у системі: <%= doctorsCount %></h2>
+<table class="table">
+    <tr>
+        <th>Назва</th>
+        <th>Адреса</th>
+        <th>Телефон</th>
+        <th>Години роботи</th>
+        <th></th>
+    </tr>
+    <% hospitals.forEach(function(h) { %>
+    <tr>
+        <td><%= h.Name %></td>
+        <td><%= h.Address %></td>
+        <td><%= h.Phone %></td>
+        <td><%= h.WorkStart %> - <%= h.WorkEnd %></td>
+        <td><a href="/slots?hospitalId=<%= h.HospitalId %>">Вільний час</a></td>
+    </tr>
+    <% }) %>
+</table>
+
+<%- include('partials/footer') %>
