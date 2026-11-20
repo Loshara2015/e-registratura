@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Підтвердження запису</h1>
+
+    <table class="info">
+        <tr><td>Лікар:</td><td><b><%= slot.DoctorFullName %></b></td></tr>
+        <tr><td>Спеціальність:</td><td><%= slot.SpecialtyName %></td></tr>
+        <tr><td>Лікарня:</td><td><%= slot.HospitalName %></td></tr>
+        <tr><td>Відділення:</td><td><%= slot.DepartmentName %></td></tr>
+        <tr><td>Кабінет:</td><td><%= slot.Cabinet %></td></tr>
+        <tr><td>Дата:</td><td><b><%= formatDate(slot.WorkDateStr) %></b></td></tr>
+        <tr><td>Час:</td><td><b><%= slot.StartStr %> - <%= slot.EndStr %></b></td></tr>
+    </table>
+
+    <form method="post" action="/book/<%= slot.SlotId %>">
+        <label>Причина звернення (необовʼязково)</label>
+        <textarea name="reason" rows="3" maxlength="500"></textarea>
+        <button type="submit" class="btn">Записатися</button>
+        <a href="/slots">Скасувати</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

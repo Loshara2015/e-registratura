@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<h1>Мої записи</h1>
+<p><a href="/slots" class="btn">+ Новий запис</a></p>
+
+<% if (list.length === 0) { %>
+    <p class="empty">У вас ще немає записів.</p>
+<% } else { %>
+<table class="table">
+    <tr>
+        <th>№</th>
+        <th>Дата і час</th>
+        <th>Лікар</th>
+        <th>Лікарня</th>
+        <th>Статус</th>
+        <th>Дії</th>
+    </tr>
+    <% list.forEach(a => { %>
+    <tr>
+        <td><a href="/my/<%= a.AppointmentId %>"><%= a.AppointmentId %></a></td>
+        <td><%= formatDate(a.WorkDate) %> <%= a.StartTime %></td>
+        <td><%= a.DoctorName %><br><small><%= a.Specialty %></small></td>
+        <td><%= a.HospitalName %><br><small>каб. <%= a.Cabinet %></small></td>
+        <td><span class="status <%= statusClass(a.StatusId) %>"><%= a.StatusName %></span></td>
+        <td>
+            <% if (a.StatusId === 1 && a.IsFuture === 1) { %>
+                <a href="/my/<%= a.AppointmentId %>/move">Перенести</a>
+                <form method="post" action="/my/<%= a.AppointmentId %>/cancel" class="inline" onsubmit="return confirm('Скасувати запис?')">
+                    <button type="submit" class="btn-link red">Скасувати</button>
+                </form>
+            <% } %>
+        </td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>

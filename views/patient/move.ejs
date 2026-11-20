@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<h1>Перенесення запису №<%= a.AppointmentId %></h1>
+<p>
+    Зараз: <b><%= formatDate(a.WorkDate) %> о <%= a.StartTime %></b>, лікар <%= a.DoctorName %> (<%= a.Specialty %>)
+</p>
+
+<% if (slots.length === 0) { %>
+    <p class="empty">У цього лікаря немає іншого вільного часу.</p>
+<% } else { %>
+<form method="post" action="/my/<%= a.AppointmentId %>/move">
+    <p>Оберіть новий час:</p>
+    <div class="slot-grid">
+        <% slots.forEach((s, i) => { %>
+            <label class="slot">
+                <input type="radio" name="slotId" value="<%= s.SlotId %>" <%= i === 0 ? 'checked' : '' %>>
+                <%= formatDate(s.WorkDate) %> <%= s.StartTime %>
+            </label>
+        <% }) %>
+    </div>
+    <button type="submit" class="btn">Перенести</button>
+    <a href="/my">Назад</a>
+</form>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<p><a href="/my">&larr; Мої записи</a></p>
+<div class="box">
+    <h1>Запис №<%= a.AppointmentId %></h1>
+    <table class="info">
+        <tr><td>Дата і час:</td><td><b><%= formatDate(a.WorkDate) %> <%= a.StartTime %></b></td></tr>
+        <tr><td>Лікар:</td><td><%= a.DoctorName %> (<%= a.Specialty %>)</td></tr>
+        <tr><td>Лікарня:</td><td><%= a.HospitalName %>, каб. <%= a.Cabinet %></td></tr>
+        <tr><td>Статус:</td><td><span class="status <%= statusClass(a.StatusId) %>"><%= a.StatusName %></span></td></tr>
+        <tr><td>Причина:</td><td><%= a.Reason || '-' %></td></tr>
+    </table>
+
+    <h3>Історія статусів</h3>
+    <table class="table">
+        <tr><th>Коли</th><th>Статус</th><th>Коментар</th></tr>
+        <% history.forEach(h => { %>
+        <tr>
+            <td><%= h.ChangedAt %></td>
+            <td><%= h.StatusName %></td>
+            <td><%= h.Comment %></td>
+        </tr>
+        <% }) %>
+    </table>
+</div>
+
+<%- include('../partials/footer') %>
