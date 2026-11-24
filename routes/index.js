@@ -4,6 +4,7 @@ const router = express.Router();
 const { isAuth, checkRole } = require('../middleware/auth');
 const auth = require('../controllers/authController');
 const booking = require('../controllers/bookingController');
+const registry = require('../controllers/registryController');
 
 router.get('/', booking.home);
 router.get('/slots', booking.searchSlots);
@@ -22,5 +23,20 @@ router.get('/my/:id', patientOnly, booking.details);
 router.post('/my/:id/cancel', patientOnly, booking.cancel);
 router.get('/my/:id/move', patientOnly, booking.showMove);
 router.post('/my/:id/move', patientOnly, booking.move);
+
+const registrarOnly = checkRole('REGISTRAR');
+router.get('/registry', registrarOnly, registry.index);
+router.get('/registry/patients/new', registrarOnly, registry.showNewPatient);
+router.post('/registry/patients/new', registrarOnly, registry.newPatient);
+router.get('/registry/patients/:id', registrarOnly, registry.patientCard);
+router.post('/registry/patients/:id/book', registrarOnly, registry.bookForPatient);
+router.get('/registry/patients/:id/edit', registrarOnly, registry.showEditPatient);
+router.post('/registry/patients/:id/edit', registrarOnly, registry.editPatient);
+router.get('/registry/day', registrarOnly, registry.day);
+router.post('/registry/appointments/:id/status', registrarOnly, registry.changeStatus);
+router.get('/registry/schedule', registrarOnly, registry.schedule);
+router.post('/registry/schedule', registrarOnly, registry.createSchedule);
+router.post('/registry/schedule/:id/cancel', registrarOnly, registry.cancelSchedule);
+router.post('/registry/schedule/:id/replace', registrarOnly, registry.replaceDoctor);
 
 module.exports = router;

@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<p><a href="/registry">&larr; Картотека</a></p>
+
+<div class="box">
+    <h1><%= patient.LastName %> <%= patient.FirstName %> <%= patient.MiddleName || '' %></h1>
+    <table class="info">
+        <tr><td>№ картки:</td><td><%= patient.CardNumber %></td></tr>
+        <tr><td>Дата народження:</td><td><%= formatDate(patient.BirthDate) %></td></tr>
+        <tr><td>РНОКПП:</td><td><%= patient.Rnokpp || '-' %></td></tr>
+        <% if (patient.PassportNo) { %><tr><td>Паспорт:</td><td><%= patient.PassportNo %></td></tr><% } %>
+        <tr><td>Телефон:</td><td><%= patient.Phone %></td></tr>
+        <tr><td>Email:</td><td><%= patient.Email || '-' %></td></tr>
+        <tr><td>Адреса:</td><td><%= patient.Address || '-' %></td></tr>
+        <tr><td>Онлайн-доступ:</td><td><%= patient.HasLogin ? 'так' : 'ні (може зареєструватися на сайті з тими ж даними)' %></td></tr>
+    </table>
+    <p><a href="/registry/patients/<%= patient.UserId %>/edit">Редагувати дані</a></p>
+</div>
+
+<h2>Записати на прийом (<%= user.hospitalName %>)</h2>
+<form method="get" action="/registry/patients/<%= patient.UserId %>" class="filter">
+    <select name="specialty">
+        <option value="">-- спеціальність --</option>
+        <% specialties.forEach(s => { %>
+            <option <%= filter.specialty == s.Name ? 'selected' : '' %>><%= s.Name %></option>
+        <% }) %>
+    </select>
+    <input type="date" name="date" value="<%= filter.date %>">
+    <button type="submit" class="btn btn-small">Показати</button>
+</form>
+
+<% if (slots.length === 0) { %>
+    <p class="empty">Вільного часу немає.</p>
+<% } else { %>
+<form method="post" action="/registry/patients/<%= patient.UserId %>/book">
+    <table class="table">
+        <tr><th></th><th>Дата</th><th>Час</th><th>Лікар</th><th>Спеціальність</th><th>Каб.</th></tr>
+        <% slots.slice(0, 40).forEach((s, i) => { %>
+        <tr>
+            <td><input type="radio" name="slotId" value="<%= s.SlotId %>" <%= i === 0 ? 'checked' : '' %>></td>
+            <td><%= formatDate(s.WorkDate) %></td>
+            <td><%= s.StartTime %></td>
+            <td><%= s.DoctorFullName %></td>
+            <td><%= s.SpecialtyName %></td>
+            <td><%= s.Cabinet %></td>
+        </tr>
+        <% }) %>
+    </table>
+    <label>Причина звернення</label>
+    <input type="text" name="reason" maxlength="500" style="width: 400px">
+    <button type="submit" class="btn">Записати</button>
+</form>
+<% } %>
+
+<h2>Історія звернень</h2>
+<% if (history.length === 0) { %>
+    <p class="empty">Записів ще не було.</p>
+<% } else { %>
+<table class="table">
+    <tr><th>Дата</th><th>Час</th><th>Лікарня</th><th>Лікар</th><th>Статус</th><th>Очікування, хв</th></tr>
+    <% history.forEach(h => { %>
+    <tr>
+        <td><%= formatDate(h.VisitDate) %></td>
+        <td><%= h.StartTime %></td>
+        <td><%= h.HospitalName %></td>
+        <td><%= h.DoctorName %> (<%= h.SpecialtyName %>)</td>
+        <td><%= h.StatusName %></td>
+        <td><%= h.WaitMinutes !== null ? h.WaitMinutes : '' %></td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>

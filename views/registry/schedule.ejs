@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+
+<h1>Розклад лікарів</h1>
+
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+<% if (message) { %><div class="alert alert-ok"><%= message %></div><% } %>
+
+<div class="box">
+    <h3>Додати робочу зміну</h3>
+    <form method="post" action="/registry/schedule" class="filter">
+        <select name="doctorId" required>
+            <option value="">-- лікар --</option>
+            <% doctors.forEach(d => { %>
+                <option value="<%= d.DoctorId %>"><%= d.FullName %> (<%= d.Specialty %>, <%= d.SlotDurationMin %> хв)</option>
+            <% }) %>
+        </select>
+        <input type="date" name="workDate" required>
+        з <input type="time" name="startTime" value="08:00" required>
+        до <input type="time" name="endTime" value="14:00" required>
+        <input type="text" name="note" placeholder="Примітка">
+        <button type="submit" class="btn">Створити</button>
+    </form>
+    <p><small>Зміна автоматично ділиться на слоти по тривалості прийому лікаря.</small></p>
+</div>
+
+<h3>Найближчі зміни</h3>
+<table class="table">
+    <tr>
+        <th>Дата</th>
+        <th>Час</th>
+        <th>Лікар</th>
+        <th>Слотів</th>
+        <th>Зайнято</th>
+        <th>Примітка</th>
+        <th></th>
+    </tr>
+    <% schedules.forEach(s => { %>
+    <tr class="<%= s.IsCancelled ? 'cancelled' : '' %>">
+        <td><%= formatDate(s.WorkDate) %></td>
+        <td><%= s.StartTime %> - <%= s.EndTime %></td>
+        <td><%= s.DoctorName %></td>
+        <td><%= s.SlotsCount %></td>
+        <td><%= s.BookedCount %></td>
+        <td><%= s.Note %></td>
+        <td>
+            <% if (s.IsCancelled) { %>
+                скасовано
+            <% } else { %>
+                <form method="post" action="/registry/schedule/<%= s.ScheduleId %>/replace" class="inline">
+                    <select name="newDoctorId" style="max-width: 160px">
+                        <option value="">замінити на...</option>
+                        <% doctors.filter(d => d.SpecialtyId === s.SpecialtyId && d.DoctorId !== s.DoctorId).forEach(d => { %>
+                            <option value="<%= d.DoctorId %>"><%= d.FullName %></option>
+                        <% }) %>
+                    </select>
+                    <button type="submit" class="btn btn-small">Замінити</button>
+                </form>
+                <form method="post" action="/registry/schedule/<%= s.ScheduleId %>/cancel" class="inline" onsubmit="return confirm('Скасувати зміну?')">
+                    <button type="submit" class="btn-link red">Скасувати</button>
+                </form>
+            <% } %>
+        </td>
+    </tr>
+    <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

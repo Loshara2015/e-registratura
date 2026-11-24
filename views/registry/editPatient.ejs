@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Редагування даних пацієнта</h1>
+
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/registry/patients/<%= data.UserId %>/edit">
+        <label>Прізвище *</label>
+        <input type="text" name="lastName" value="<%= data.LastName %>" required>
+        <label>Імʼя *</label>
+        <input type="text" name="firstName" value="<%= data.FirstName %>" required>
+        <label>По батькові</label>
+        <input type="text" name="middleName" value="<%= data.MiddleName || '' %>">
+        <label>Дата народження *</label>
+        <input type="date" name="birthDate" value="<%= data.BirthDate %>" required>
+        <div class="row">
+            <div>
+                <label>РНОКПП</label>
+                <input type="text" name="rnokpp" maxlength="10" value="<%= data.Rnokpp || '' %>">
+            </div>
+            <div>
+                <label>Паспорт</label>
+                <input type="text" name="passportNo" maxlength="20" value="<%= data.PassportNo || '' %>">
+            </div>
+        </div>
+        <label>Телефон *</label>
+        <input type="text" name="phone" value="<%= data.Phone %>" required>
+        <label>Адреса</label>
+        <input type="text" name="address" value="<%= data.Address || '' %>">
+
+        <button type="submit" class="btn">Зберегти</button>
+        <a href="/registry/patients/<%= data.UserId %>">Скасувати</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

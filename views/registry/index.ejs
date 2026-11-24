@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<h1>Електронна картотека пацієнтів</h1>
+
+<form method="get" action="/registry" class="filter">
+    <input type="text" name="q" value="<%= q %>" placeholder="Прізвище, № картки, телефон або РНОКПП" style="width: 340px">
+    <button type="submit" class="btn">Знайти</button>
+    <a href="/registry/patients/new" class="btn btn-light">+ Новий пацієнт</a>
+</form>
+
+<% if (q && patients.length === 0) { %>
+    <p class="empty">Нікого не знайдено за запитом «<%= q %>».</p>
+<% } %>
+
+<% if (patients.length > 0) { %>
+<table class="table">
+    <tr>
+        <th>№ картки</th>
+        <th>ПІБ</th>
+        <th>Дата народження</th>
+        <th>Телефон</th>
+        <th>Онлайн-доступ</th>
+        <th></th>
+    </tr>
+    <% patients.forEach(p => { %>
+    <tr>
+        <td><%= p.CardNumber %></td>
+        <td><%= p.LastName %> <%= p.FirstName %> <%= p.MiddleName || '' %></td>
+        <td><%= p.BirthDate %></td>
+        <td><%= p.Phone %></td>
+        <td><%= p.HasLogin ? 'так' : 'ні' %></td>
+        <td><a href="/registry/patients/<%= p.UserId %>">Відкрити</a></td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>

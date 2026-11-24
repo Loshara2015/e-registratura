@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Новий пацієнт</h1>
+    <p><small>Для пацієнтів, які звернулися в реєстратуру особисто або по телефону (без облікового запису).
+        Якщо людина вже є в системі (наприклад працівник лікарні), нова людина не створюється - їй тільки відкривається медична картка.</small></p>
+
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/registry/patients/new">
+        <label>Прізвище *</label>
+        <input type="text" name="lastName" value="<%= data.lastName || '' %>" required>
+        <label>Імʼя *</label>
+        <input type="text" name="firstName" value="<%= data.firstName || '' %>" required>
+        <label>По батькові</label>
+        <input type="text" name="middleName" value="<%= data.middleName || '' %>">
+
+        <div class="row">
+            <div>
+                <label>Дата народження *</label>
+                <input type="date" name="birthDate" value="<%= data.birthDate || '' %>" required>
+            </div>
+            <div>
+                <label>Стать</label>
+                <select name="gender">
+                    <option value="">-</option>
+                    <option value="M">Чоловіча</option>
+                    <option value="F">Жіноча</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>РНОКПП</label>
+                <input type="text" name="rnokpp" maxlength="10" value="<%= data.rnokpp || '' %>">
+            </div>
+            <div>
+                <label>Паспорт (якщо немає РНОКПП)</label>
+                <input type="text" name="passportNo" maxlength="20" value="<%= data.passportNo || '' %>">
+            </div>
+        </div>
+
+        <label>Телефон *</label>
+        <input type="text" name="phone" value="<%= data.phone || '' %>" required>
+        <label>Email</label>
+        <input type="email" name="email" value="<%= data.email || '' %>">
+        <label>Адреса</label>
+        <input type="text" name="address" value="<%= data.address || '' %>">
+
+        <label class="check">
+            <input type="checkbox" name="consent" value="1"> Пацієнт дав згоду на обробку персональних даних
+        </label>
+
+        <button type="submit" class="btn">Зберегти</button>
+        <a href="/registry">Скасувати</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<h1>Записи на <%= formatDate(date) %></h1>
+
+<form method="get" action="/registry/day" class="filter">
+    <input type="date" name="date" value="<%= date %>">
+    <button type="submit" class="btn btn-small">Показати</button>
+</form>
+
+<% if (list.length === 0) { %>
+    <p class="empty">На цей день записів немає.</p>
+<% } else { %>
+<table class="table">
+    <tr>
+        <th>Час</th>
+        <th>Лікар</th>
+        <th>Пацієнт</th>
+        <th>Телефон</th>
+        <th>Канал</th>
+        <th>Статус</th>
+        <th>Дії</th>
+    </tr>
+    <% list.forEach(a => { %>
+    <tr>
+        <td><%= a.StartTime %></td>
+        <td><%= a.DoctorName %> <small>(каб. <%= a.Cabinet %>)</small></td>
+        <td><a href="/registry/patients/<%= a.PatientUserId %>"><%= a.PatientName %></a></td>
+        <td><%= a.Phone %></td>
+        <td><%= a.Channel === 'ONLINE' ? 'онлайн' : 'реєстратура' %></td>
+        <td><span class="status <%= statusClass(a.StatusId) %>"><%= a.StatusName %></span></td>
+        <td>
+            <% if (a.StatusId === 1) { %>
+            <form method="post" action="/registry/appointments/<%= a.AppointmentId %>/status" class="inline">
+                <select name="status">
+                    <option value="2">Пацієнт прибув</option>
+                    <option value="8">Не зʼявився</option>
+                    <option value="6">Скасовано закладом</option>
+                </select>
+                <button type="submit" class="btn btn-small">OK</button>
+            </form>
+            <% } %>
+        </td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>
