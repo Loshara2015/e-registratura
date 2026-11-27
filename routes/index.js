@@ -5,6 +5,7 @@ const { isAuth, checkRole } = require('../middleware/auth');
 const auth = require('../controllers/authController');
 const booking = require('../controllers/bookingController');
 const registry = require('../controllers/registryController');
+const doctor = require('../controllers/doctorController');
 
 router.get('/', booking.home);
 router.get('/slots', booking.searchSlots);
@@ -38,5 +39,10 @@ router.get('/registry/schedule', registrarOnly, registry.schedule);
 router.post('/registry/schedule', registrarOnly, registry.createSchedule);
 router.post('/registry/schedule/:id/cancel', registrarOnly, registry.cancelSchedule);
 router.post('/registry/schedule/:id/replace', registrarOnly, registry.replaceDoctor);
+
+const doctorOnly = checkRole('DOCTOR');
+router.get('/doctor', doctorOnly, doctor.day);
+router.post('/doctor/appointments/:id', doctorOnly, doctor.changeStatus);
+router.get('/doctor/patients/:id', doctorOnly, doctor.patient);
 
 module.exports = router;

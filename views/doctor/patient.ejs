@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<p><a href="/doctor">&larr; Мій розклад</a></p>
+
+<div class="box">
+    <h1><%= p.LastName %> <%= p.FirstName %> <%= p.MiddleName || '' %></h1>
+    <p>Картка № <%= p.CardNumber %>, дата народження <%= formatDate(p.BirthDate) %>, тел. <%= p.Phone %></p>
+</div>
+
+<h2>Історія звернень</h2>
+<table class="table">
+    <tr><th>Дата</th><th>Час</th><th>Лікарня</th><th>Лікар</th><th>Статус</th></tr>
+    <% history.forEach(h => { %>
+    <tr>
+        <td><%= formatDate(h.VisitDate) %></td>
+        <td><%= h.StartTime %></td>
+        <td><%= h.HospitalName %></td>
+        <td><%= h.DoctorName %> (<%= h.SpecialtyName %>)</td>
+        <td><%= h.StatusName %></td>
+    </tr>
+    <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

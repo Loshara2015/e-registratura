@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<h1>Мій розклад на <%= formatDate(date) %></h1>
+
+<form method="get" action="/doctor" class="filter">
+    <input type="date" name="date" value="<%= date %>">
+    <button type="submit" class="btn btn-small">Показати</button>
+</form>
+
+<% if (slots.length === 0) { %>
+    <p class="empty">На цей день у вас немає робочої зміни.</p>
+<% } else { %>
+<table class="table">
+    <tr>
+        <th>Час</th>
+        <th>Пацієнт</th>
+        <th>Причина звернення</th>
+        <th>Статус</th>
+        <th></th>
+    </tr>
+    <% slots.forEach(s => { %>
+    <tr class="<%= s.AppointmentId ? '' : 'free' %>">
+        <td><%= s.StartTime %> - <%= s.EndTime %></td>
+        <% if (s.AppointmentId) { %>
+            <td>
+                <a href="/doctor/patients/<%= s.PatientUserId %>"><%= s.PatientName %></a><br>
+                <small>картка <%= s.CardNumber %>, н. <%= s.BirthDate %></small>
+            </td>
+            <td><%= s.Reason || '' %></td>
+            <td><span class="status <%= statusClass(s.StatusId) %>"><%= s.StatusName %></span></td>
+            <td>
+                <form method="post" action="/doctor/appointments/<%= s.AppointmentId %>" class="inline">
+                    <% if (s.StatusId === 1 || s.StatusId === 2) { %>
+                        <button name="action" value="start" class="btn btn-small">Почати прийом</button>
+                    <% } else if (s.StatusId === 3) { %>
+                        <button name="action" value="finish" class="btn btn-small btn-green">Завершити</button>
+                    <% } %>
+                </form>
+            </td>
+        <% } else { %>
+            <td colspan="4" class="muted">вільно</td>
+        <% } %>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>
