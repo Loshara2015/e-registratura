@@ -6,7 +6,9 @@ const auth = require('../controllers/authController');
 const booking = require('../controllers/bookingController');
 const registry = require('../controllers/registryController');
 const doctor = require('../controllers/doctorController');
+const monitor = require('../controllers/monitorController');
 
+// Публічні сторінки та авторизація
 router.get('/', booking.home);
 router.get('/slots', booking.searchSlots);
 
@@ -16,6 +18,7 @@ router.get('/register', auth.showRegister);
 router.post('/register', auth.register);
 router.post('/logout', isAuth, auth.logout);
 
+// Пацієнт
 const patientOnly = checkRole('PATIENT');
 router.get('/book/:slotId', patientOnly, booking.showBook);
 router.post('/book/:slotId', patientOnly, booking.book);
@@ -25,6 +28,7 @@ router.post('/my/:id/cancel', patientOnly, booking.cancel);
 router.get('/my/:id/move', patientOnly, booking.showMove);
 router.post('/my/:id/move', patientOnly, booking.move);
 
+// Реєстратура
 const registrarOnly = checkRole('REGISTRAR');
 router.get('/registry', registrarOnly, registry.index);
 router.get('/registry/patients/new', registrarOnly, registry.showNewPatient);
@@ -40,9 +44,17 @@ router.post('/registry/schedule', registrarOnly, registry.createSchedule);
 router.post('/registry/schedule/:id/cancel', registrarOnly, registry.cancelSchedule);
 router.post('/registry/schedule/:id/replace', registrarOnly, registry.replaceDoctor);
 
+// Лікар
 const doctorOnly = checkRole('DOCTOR');
 router.get('/doctor', doctorOnly, doctor.day);
 router.post('/doctor/appointments/:id', doctorOnly, doctor.changeStatus);
 router.get('/doctor/patients/:id', doctorOnly, doctor.patient);
+
+// Адміністрація лікарні
+const hospitalAdminOnly = checkRole('HOSPITAL_ADMIN');
+router.get('/monitor', hospitalAdminOnly, monitor.monitor);
+router.post('/monitor/snapshot', hospitalAdminOnly, monitor.snapshot);
+router.get('/reports', hospitalAdminOnly, monitor.reports);
+
 
 module.exports = router;

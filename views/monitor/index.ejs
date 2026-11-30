@@ -1,0 +1,97 @@
+<%- include('../partials/header') %>
+
+<h1>Завантаженість на сьогодні</h1>
+<p class="muted" id="refresh-info" data-refresh="60">Сторінка оновлюється автоматично кожну хвилину.</p>
+
+<h2>По відділеннях</h2>
+<% if (departments.length === 0) { %>
+    <p class="empty">Сьогодні немає робочих змін.</p>
+<% } else { %>
+<table class="table">
+    <tr>
+        <th>Відділення</th>
+        <th>Лікарів на зміні</th>
+        <th>Слотів</th>
+        <th>Зайнято</th>
+        <th>Чекають</th>
+        <th>Прийнято</th>
+        <th style="width: 220px">Завантаженість</th>
+    </tr>
+    <% departments.forEach(d => { %>
+    <tr>
+        <td><%= d.Department %></td>
+        <td><%= d.Doctors %></td>
+        <td><%= d.SlotsTotal %></td>
+        <td><%= d.SlotsBooked %></td>
+        <td><%= d.PatientsWaiting %></td>
+        <td><%= d.PatientsServed %></td>
+        <td>
+            <div class="bar"><div class="bar-fill <%= d.LoadPercent >= 80 ? 'high' : '' %>" style="width: <%= d.LoadPercent || 0 %>%"></div></div>
+            <%= d.LoadPercent || 0 %> %
+        </td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<h2>По лікарях</h2>
+<table class="table">
+    <tr>
+        <th>Лікар</th>
+        <th>Відділення</th>
+        <th>Слотів</th>
+        <th>Зайнято</th>
+        <th>Чекають</th>
+        <th>На прийомі</th>
+        <th>Прийнято</th>
+        <th>%</th>
+    </tr>
+    <% doctors.forEach(d => { %>
+    <tr>
+        <td><%= d.DoctorName %></td>
+        <td><%= d.Department %></td>
+        <td><%= d.SlotsTotal %></td>
+        <td><%= d.SlotsBooked %></td>
+        <td><%= d.PatientsWaiting %></td>
+        <td><%= d.PatientsInProgress %></td>
+        <td><%= d.PatientsServed %></td>
+        <td><%= d.LoadPercent %></td>
+    </tr>
+    <% }) %>
+</table>
+
+<h2>Збережені знімки завантаженості</h2>
+<form method="post" action="/monitor/snapshot">
+    <button type="submit" class="btn btn-small">Зробити знімок зараз</button>
+    <small class="muted">(процедура usp_CaptureDepartmentLoad, можна запускати по розкладу через SQL Server Agent)</small>
+</form>
+<% if (snapshots.length > 0) { %>
+<table class="table">
+    <tr>
+        <th>Час</th>
+        <th>Відділення</th>
+        <th>Лікарів</th>
+        <th>Слотів / зайнято</th>
+        <th>Чекають</th>
+        <th>Прийнято</th>
+        <th>Скасовано</th>
+        <th>Не зʼявились</th>
+        <th>Сер. очікування, хв</th>
+    </tr>
+    <% snapshots.forEach(s => { %>
+    <tr>
+        <td><%= s.CapturedAt %></td>
+        <td><%= s.Department %></td>
+        <td><%= s.DoctorsOnDuty %></td>
+        <td><%= s.SlotsTotal %> / <%= s.SlotsBooked %></td>
+        <td><%= s.PatientsWaiting %></td>
+        <td><%= s.PatientsServed %></td>
+        <td><%= s.CancelledCount %></td>
+        <td><%= s.NoShowCount %></td>
+        <td><%= s.AvgWaitMin !== null ? s.AvgWaitMin : '-' %></td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+
+<%- include('../partials/footer') %>

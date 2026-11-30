@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<h1>Аналітичні звіти</h1>
+
+<form method="get" action="/reports" class="filter">
+    з <input type="date" name="from" value="<%= from %>">
+    по <input type="date" name="to" value="<%= to %>">
+    <button type="submit" class="btn btn-small">Сформувати</button>
+    <button type="button" class="btn btn-small btn-light" onclick="window.print()">Друк</button>
+</form>
+
+<p>Період: <b><%= formatDate(from) %> - <%= formatDate(to) %></b>.
+   Всього записів: <b><%= total %></b>.
+   Середній час очікування: <b><%= avgWait !== null ? avgWait + ' хв' : 'немає даних' %></b></p>
+
+<div class="two-cols">
+    <div>
+        <h2>Записи за статусами</h2>
+        <table class="table">
+            <tr><th>Статус</th><th>Кількість</th></tr>
+            <% byStatus.forEach(s => { %>
+            <tr><td><%= s.StatusName %></td><td><%= s.Cnt %></td></tr>
+            <% }) %>
+        </table>
+    </div>
+    <div>
+        <h2>По лікарях</h2>
+        <table class="table">
+            <tr>
+                <th>Лікар</th>
+                <th>Всього</th>
+                <th>Прийнято</th>
+                <th>Скасовано</th>
+                <th>Не прийшли</th>
+                <th>Онлайн</th>
+            </tr>
+            <% byDoctor.forEach(d => { %>
+            <tr>
+                <td><%= d.DoctorName %><br><small><%= d.Specialty %></small></td>
+                <td><%= d.Total %></td>
+                <td><%= d.Served %></td>
+                <td><%= d.Cancelled %></td>
+                <td><%= d.NoShow %></td>
+                <td><%= d.Online %></td>
+            </tr>
+            <% }) %>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
