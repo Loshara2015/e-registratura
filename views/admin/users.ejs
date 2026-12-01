@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<h1>Користувачі системи</h1>
+<p class="muted">Кожна людина записана один раз, ролей у неї може бути кілька (наприклад лікар і пацієнт).</p>
+<p><a href="/admin/users/new" class="btn">+ Додати працівника</a></p>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>ПІБ</th>
+        <th>Дата нар.</th>
+        <th>Email (логін)</th>
+        <th>Ролі</th>
+        <th>Лікарня</th>
+        <th>Останній вхід</th>
+        <th>Стан</th>
+        <th></th>
+    </tr>
+    <% list.forEach(u => { %>
+    <tr class="<%= u.IsActive ? '' : 'cancelled' %>">
+        <td><%= u.UserId %></td>
+        <td><%= u.FullName %></td>
+        <td><%= u.BirthDate %></td>
+        <td><%= u.HasLogin ? u.Email : '(немає входу)' %></td>
+        <td><%= u.Roles %></td>
+        <td><%= u.HospitalName || '' %></td>
+        <td><%= u.LastLoginAt || '-' %></td>
+        <td>
+            <% if (!u.IsActive) { %>заблоковано
+            <% } else if (u.IsLocked) { %>тимчасово (невдалі входи)
+            <% } else { %>активний<% } %>
+        </td>
+        <td>
+            <% if (u.UserId !== user.id) { %>
+            <form method="post" action="/admin/users/<%= u.UserId %>/active" class="inline">
+                <% if (u.IsActive) { %>
+                    <input type="hidden" name="active" value="0">
+                    <button class="btn-link red">Заблокувати</button>
+                <% } else { %>
+                    <input type="hidden" name="active" value="1">
+                    <button class="btn-link">Розблокувати</button>
+                <% } %>
+            </form>
+            <% } %>
+        </td>
+    </tr>
+    <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

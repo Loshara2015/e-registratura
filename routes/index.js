@@ -7,6 +7,7 @@ const booking = require('../controllers/bookingController');
 const registry = require('../controllers/registryController');
 const doctor = require('../controllers/doctorController');
 const monitor = require('../controllers/monitorController');
+const admin = require('../controllers/adminController');
 
 // Публічні сторінки та авторизація
 router.get('/', booking.home);
@@ -56,5 +57,15 @@ router.get('/monitor', hospitalAdminOnly, monitor.monitor);
 router.post('/monitor/snapshot', hospitalAdminOnly, monitor.snapshot);
 router.get('/reports', hospitalAdminOnly, monitor.reports);
 
+// Адміністратор системи
+const sysAdminOnly = checkRole('SYSTEM_ADMIN');
+router.get('/admin/users', sysAdminOnly, admin.users);
+router.post('/admin/users/:id/active', sysAdminOnly, admin.toggleActive);
+router.get('/admin/users/new', sysAdminOnly, admin.showNewUser);
+router.post('/admin/users/new', sysAdminOnly, admin.newUser);
+router.get('/admin/hospitals', sysAdminOnly, admin.hospitals);
+router.post('/admin/hospitals', sysAdminOnly, admin.addHospital);
+router.post('/admin/departments', sysAdminOnly, admin.addDepartment);
+router.get('/admin/audit', sysAdminOnly, admin.audit);
 
 module.exports = router;

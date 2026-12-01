@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<h1>Лікарні та відділення</h1>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+
+<table class="table">
+    <tr><th>Назва</th><th>ЄДРПОУ</th><th>Адреса</th><th>Телефон</th><th>Години</th><th>Відділень</th></tr>
+    <% hospitals.forEach(h => { %>
+    <tr>
+        <td><%= h.Name %></td>
+        <td><%= h.Edrpou %></td>
+        <td><%= h.Address %></td>
+        <td><%= h.Phone %></td>
+        <td><%= h.WorkStart %> - <%= h.WorkEnd %></td>
+        <td><%= h.DeptCount %></td>
+    </tr>
+    <% }) %>
+</table>
+
+<div class="two-cols">
+    <div class="box">
+        <h3>Додати лікарню</h3>
+        <form method="post" action="/admin/hospitals">
+            <label>Назва</label>
+            <input type="text" name="name" required>
+            <label>Код ЄДРПОУ (8 цифр)</label>
+            <input type="text" name="edrpou" maxlength="8" required>
+            <label>Адреса</label>
+            <input type="text" name="address" required>
+            <label>Телефон</label>
+            <input type="text" name="phone">
+            <div class="row">
+                <div><label>Початок роботи</label><input type="time" name="workStart" value="08:00"></div>
+                <div><label>Кінець</label><input type="time" name="workEnd" value="18:00"></div>
+            </div>
+            <button type="submit" class="btn">Додати</button>
+        </form>
+    </div>
+    <div class="box">
+        <h3>Додати відділення</h3>
+        <form method="post" action="/admin/departments">
+            <label>Лікарня</label>
+            <select name="hospitalId" required>
+                <% hospitals.forEach(h => { %>
+                    <option value="<%= h.HospitalId %>"><%= h.Name %></option>
+                <% }) %>
+            </select>
+            <label>Назва відділення</label>
+            <input type="text" name="name" required>
+            <label>Розташування</label>
+            <input type="text" name="location" placeholder="напр. корпус 2, поверх 1">
+            <label>Телефон</label>
+            <input type="text" name="phone">
+            <button type="submit" class="btn">Додати</button>
+        </form>
+
+        <h3 style="margin-top: 20px">Відділення</h3>
+        <ul>
+            <% departments.forEach(d => { %>
+                <li><%= d.Name %> <small class="muted">- <%= d.HospitalName %></small></li>
+            <% }) %>
+        </ul>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

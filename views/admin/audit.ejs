@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<h1>Журнал аудиту</h1>
+<p class="muted">Останні 100 подій (входи в систему, створення і зміна записів).</p>
+
+<table class="table small">
+    <tr>
+        <th>Час</th>
+        <th>Користувач</th>
+        <th>Дія</th>
+        <th>Обʼєкт</th>
+        <th>Дані</th>
+        <th>IP</th>
+    </tr>
+    <% log.forEach(l => { %>
+    <tr class="<%= l.Action === 'LOGIN_FAILED' ? 'warn' : '' %>">
+        <td><%= l.EventTime %></td>
+        <td><%= l.UserName || '-' %></td>
+        <td><%= l.Action %></td>
+        <td><%= l.EntityName || '' %> <%= l.EntityId || '' %></td>
+        <td><%= l.NewValue || '' %></td>
+        <td><%= l.IpAddress %></td>
+    </tr>
+    <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

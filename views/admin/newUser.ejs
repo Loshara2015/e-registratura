@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<div class="box form-box">
+    <h1>Новий працівник</h1>
+
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/admin/users/new">
+        <label>Роль *</label>
+        <select name="roleId" id="roleSelect" required>
+            <% roles.forEach(r => { %>
+                <option value="<%= r.RoleId %>" data-code="<%= r.Code %>" <%= data.roleId == r.RoleId ? 'selected' : '' %>><%= r.Name %></option>
+            <% }) %>
+        </select>
+
+        <label>Прізвище *</label>
+        <input type="text" name="lastName" value="<%= data.lastName || '' %>" required>
+        <label>Імʼя *</label>
+        <input type="text" name="firstName" value="<%= data.firstName || '' %>" required>
+        <label>По батькові</label>
+        <input type="text" name="middleName" value="<%= data.middleName || '' %>">
+        <div class="row">
+            <div>
+                <label>Дата народження *</label>
+                <input type="date" name="birthDate" value="<%= data.birthDate || '' %>" required>
+            </div>
+            <div>
+                <label>РНОКПП</label>
+                <input type="text" name="rnokpp" maxlength="10" value="<%= data.rnokpp || '' %>">
+            </div>
+        </div>
+        <p><small class="muted">Якщо людина вже є в системі (наприклад як пацієнт), вона не створюється вдруге - їй додається роль.</small></p>
+
+        <label>Посада</label>
+        <input type="text" name="position" value="<%= data.position || '' %>">
+
+        <label>Лікарня</label>
+        <select name="hospitalId" id="hospitalSelect">
+            <% hospitals.forEach(h => { %>
+                <option value="<%= h.HospitalId %>" <%= data.hospitalId == h.HospitalId ? 'selected' : '' %>><%= h.Name %></option>
+            <% }) %>
+        </select>
+
+        <label>Відділення</label>
+        <select name="departmentId" id="departmentSelect">
+            <option value="">-</option>
+            <% departments.forEach(d => { %>
+                <option value="<%= d.DepartmentId %>" data-hospital="<%= d.HospitalId %>" <%= data.departmentId == d.DepartmentId ? 'selected' : '' %>><%= d.Name %> (<%= d.HospitalName %>)</option>
+            <% }) %>
+        </select>
+
+        <!-- тільки для лікаря -->
+        <div id="doctorFields">
+            <label>Спеціальність</label>
+            <select name="specialtyId">
+                <option value="">-</option>
+                <% specialties.forEach(s => { %>
+                    <option value="<%= s.SpecialtyId %>" <%= data.specialtyId == s.SpecialtyId ? 'selected' : '' %>><%= s.Name %></option>
+                <% }) %>
+            </select>
+            <div class="row">
+                <div>
+                    <label>Кабінет</label>
+                    <input type="text" name="cabinet" value="<%= data.cabinet || '' %>">
+                </div>
+                <div>
+                    <label>Тривалість прийому, хв</label>
+                    <input type="number" name="slotDuration" min="5" max="120" value="<%= data.slotDuration || 15 %>">
+                </div>
+            </div>
+        </div>
+
+        <label>Email (логін) *</label>
+        <input type="email" name="email" value="<%= data.email || '' %>" required>
+        <label>Телефон</label>
+        <input type="text" name="phone" value="<%= data.phone || '' %>">
+        <label>Тимчасовий пароль (мін. 8 символів) *</label>
+        <input type="text" name="password" minlength="8" required>
+
+        <button type="submit" class="btn">Створити</button>
+        <a href="/admin/users">Скасувати</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

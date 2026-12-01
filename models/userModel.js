@@ -158,7 +158,96 @@ async function registerPatient(data, passwordHash) {
     }
 }
 
+async function getAllUsers() {
+    const pool = await getPool();
+    const result = await pool.request().query(`
+        SELECT u.UserId, u.Email, u.Phone, u.IsActive,
+               u.LastName + ' ' + u.FirstName + ISNULL(' ' + u.MiddleName, '') AS FullName,
+               CONVERT(varchar(10), u.BirthDate, 104) AS BirthDate,
+               FORMAT(u.LastLoginAt, 'dd.MM.yyyy HH:mm') AS LastLoginAt,
+               CASE WHEN u.LockedUntil > SYSDATETIME() THEN 1 ELSE 0 END AS IsLocked,
+               CASE WHEN u.PasswordHash IS NULL THEN 0 ELSE 1 END AS HasLogin,
+               (SELECT STRING_AGG(r.Name, ', ') FROM RtUserRole ur JOIN DcRole r ON r.RoleId = ur.RoleId
+                 WHERE ur.UserId = u.UserId) AS Roles,
+               h.Name AS HospitalName
+        FROM DcUser u
+        LEFT JOIN DcEmployee e ON e.UserId = u.UserId
+        LEFT JOIN DcHospital h ON h.HospitalId = e.HospitalId
+        ORDER BY u.LastName, u.FirstName`);
+    return result.recordset;
+}
+
+async function setActive(userId, isActive) {
+    const pool = await getPool();
+    await pool.request()
+        .input('id', sql.Int, userId)
+        .input('active', sql.Bit, isActive)
+        .query(`UPDATE DcUser
+                SET IsActive = @active, FailedLoginCount = 0, LockedUntil = NULL, SysUpdatedAt = SYSDATETIME()
+                WHERE UserId = @id`);
+}
+
+async function getStaffRoles() {
+    const pool = await getPool();
+    const result = await pool.request().query(`SELECT RoleId, Code, Name FROM DcRole WHERE Code <> 'PATIENT'`);
+    return result.recordset;
+}
+
+async function createEmployee(data, passwordHash, roleCode) {
+    const existing = await findPerson(data);
+    const pool = await getPool();
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
+    try {
+        let userId;
+        if (existing) {
+            userId = existing.UserId;
+            if (!existing.PasswordHash) {
+                await new sql.Request(transaction)
+                    .input('id', sql.Int, userId)
+                    .input('email', sql.NVarChar(255), data.email)
+                    .input('hash', sql.VarChar(255), passwordHash)
+                    .query('UPDATE DcUser SET Email = @email, PasswordHash = @hash, SysUpdatedAt = SYSDATETIME() WHERE UserId = @id');
+            }
+        } else {
+            userId = await insertUser(transaction, data, passwordHash);
+        }
+
+        await addRole(transaction, userId, roleCode);
+
+        if (roleCode !== 'SYSTEM_ADMIN') {
+            const r2 = await new sql.Request(transaction)
+                .input('userId', sql.Int, userId)
+                .input('hospital', sql.Int, data.hospitalId)
+                .input('dept', sql.Int, data.departmentId || null)
+                .input('position', sql.NVarChar(100), data.position)
+                .query(`INSERT INTO DcEmployee (UserId, HospitalId, DepartmentId, Position, HireDate)
+                        OUTPUT INSERTED.EmployeeId
+                        VALUES (@userId, @hospital, @dept, @position, CAST(GETDATE() AS DATE))`);
+            const employeeId = r2.recordset[0].EmployeeId;
+
+            if (roleCode === 'DOCTOR') {
+                // Тригер trg_DcDoctor_RequireDepartment перевіряє наявність відділення
+                await new sql.Request(transaction)
+                    .input('emp', sql.Int, employeeId)
+                    .input('spec', sql.SmallInt, data.specialtyId)
+                    .input('cab', sql.NVarChar(20), data.cabinet || null)
+                    .input('dur', sql.TinyInt, data.slotDuration || 15)
+                    .query(`INSERT INTO DcDoctor (EmployeeId, SpecialtyId, Cabinet, SlotDurationMin)
+                            VALUES (@emp, @spec, @cab, @dur)`);
+            }
+        }
+
+        await transaction.commit();
+        return { userId, linked: !!existing };
+    } catch (err) {
+        try { await transaction.rollback(); } catch (e) { }
+        throw err;
+    }
+}
+
 module.exports = {
     findByEmail, getRoles, loginFailed, loginSuccess, getEmployeeInfo, findPerson,
-    insertUser, addRole, addPatientCard, registerPatient
+    insertUser, addRole, addPatientCard, registerPatient,
+    getAllUsers, setActive, getStaffRoles, createEmployee
 };
