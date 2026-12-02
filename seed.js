@@ -110,8 +110,10 @@ async function seed() {
             phone: '+38050000001' + i, email: d[0] }, true);
         await giveRole(userId, 'DOCTOR');
         const empId = await employee(userId, d[1], d[2], 'Лікар-' + d[6].toLowerCase());
+        // На DcDoctor є тригер, тому використовуємо SCOPE_IDENTITY() замість OUTPUT
         const docId = (await q(pool, `INSERT INTO DcDoctor (EmployeeId, SpecialtyId, Cabinet, SlotDurationMin, Category)
-            OUTPUT INSERTED.DoctorId VALUES (@e, @s, @c, @dur, N'Перша')`,
+            VALUES (@e, @s, @c, @dur, N'Перша');
+            SELECT CAST(SCOPE_IDENTITY() AS INT) AS DoctorId`,
             { e: empId, s: spec[d[6]], c: d[7], dur: d[8] }))[0].DoctorId;
         doctorIds.push(docId);
         doctorUserIds.push(userId);
