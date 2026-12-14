@@ -8,6 +8,7 @@ const registry = require('../controllers/registryController');
 const doctor = require('../controllers/doctorController');
 const monitor = require('../controllers/monitorController');
 const admin = require('../controllers/adminController');
+const profile = require('../controllers/profileController');
 
 // Публічні сторінки та авторизація
 router.get('/', booking.home);
@@ -18,6 +19,11 @@ router.post('/login', auth.login);
 router.get('/register', auth.showRegister);
 router.post('/register', auth.register);
 router.post('/logout', isAuth, auth.logout);
+
+// Профіль користувача
+router.get('/profile', isAuth, profile.show);
+router.post('/profile', isAuth, profile.update);
+router.post('/profile/password', isAuth, profile.changePassword);
 
 // Пацієнт
 const patientOnly = checkRole('PATIENT');

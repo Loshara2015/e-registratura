@@ -90,6 +90,10 @@ h2 {
     color: #b2dfdb;
 }
 
+a.user-name {
+    color: white;
+    text-decoration: none;
+}
 
 a.user-name:hover {
     text-decoration: underline;

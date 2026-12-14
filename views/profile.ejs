@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="box form-box">
+    <h1>Мій профіль</h1>
+
+    <% if (message) { %>
+        <div class="alert alert-ok"><%= message %></div>
+    <% } %>
+    <% if (error) { %>
+        <div class="alert"><%= error %></div>
+    <% } %>
+
+    <table class="info">
+        <tr><td>ПІБ</td><td><%= profile.LastName %> <%= profile.FirstName %> <%= profile.MiddleName || '' %></td></tr>
+        <tr><td>Дата народження</td><td><%= profile.BirthDate %></td></tr>
+        <tr><td>Email (логін)</td><td><%= profile.Email %></td></tr>
+        <tr><td>Ролі</td><td><%= user.roleName %></td></tr>
+        <% if (user.hospitalName) { %>
+            <tr><td>Місце роботи</td><td><%= user.hospitalName %></td></tr>
+        <% } %>
+        <% if (profile.CardNumber) { %>
+            <tr><td>Медична картка</td><td><%= profile.CardNumber %></td></tr>
+        <% } %>
+        <tr><td>РНОКПП</td><td><%= profile.Rnokpp || '-' %></td></tr>
+    </table>
+    <p class="muted">ПІБ, дату народження і документи змінює працівник реєстратури.</p>
+
+    <h2>Контактні дані</h2>
+    <form method="post" action="/profile">
+        <label>Телефон *</label>
+        <input type="text" name="phone" value="<%= profile.Phone || '' %>" required>
+        <label>Адреса</label>
+        <input type="text" name="address" value="<%= profile.Address || '' %>">
+        <button type="submit" class="btn">Зберегти</button>
+    </form>
+
+    <h2>Зміна пароля</h2>
+    <form method="post" action="/profile/password">
+        <label>Поточний пароль *</label>
+        <input type="password" name="oldPassword" required>
+        <label>Новий пароль * (мінімум 8 символів)</label>
+        <input type="password" name="newPassword" required minlength="8">
+        <label>Повторіть новий пароль *</label>
+        <input type="password" name="newPassword2" required minlength="8">
+        <button type="submit" class="btn">Змінити пароль</button>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -36,11 +36,12 @@
                     <a href="/slots">Записатися</a>
                     <a href="/my">Мої записи</a>
                 <% } %>
+                <a href="/profile">Мій профіль</a>
             <% } %>
         </nav>
         <div class="user-box">
             <% if (user) { %>
-                <span class="user-name"><%= user.name %></span>
+                <a href="/profile" class="user-name" title="Мій профіль"><%= user.name %></a>
                 <span class="user-role"><%= user.roleName %><% if (user.hospitalName) { %>, <%= user.hospitalName %><% } %></span>
                 <form action="/logout" method="post" class="inline">
                     <button type="submit" class="btn-link">Вийти</button>

@@ -246,7 +246,48 @@ async function createEmployee(data, passwordHash, roleCode) {
     }
 }
 
+async function getProfile(userId) {
+    const pool = await getPool();
+    const result = await pool.request()
+        .input('id', sql.Int, userId)
+        .query(`SELECT u.UserId, u.LastName, u.FirstName, u.MiddleName, u.Email, u.Phone, u.Address,
+                       u.Rnokpp, CONVERT(varchar(10), u.BirthDate, 104) AS BirthDate,
+                       p.CardNumber
+                FROM DcUser u
+                LEFT JOIN DcPatient p ON p.UserId = u.UserId
+                WHERE u.UserId = @id`);
+    return result.recordset[0];
+}
+
+async function updateContacts(userId, phone, address) {
+    const pool = await getPool();
+    await pool.request()
+        .input('id', sql.Int, userId)
+        .input('phone', sql.VarChar(20), phone)
+        .input('address', sql.NVarChar(300), address || null)
+        .query(`UPDATE DcUser SET Phone = @phone, Address = @address, SysUpdatedAt = SYSDATETIME()
+                WHERE UserId = @id`);
+}
+
+async function getPasswordHash(userId) {
+    const pool = await getPool();
+    const result = await pool.request()
+        .input('id', sql.Int, userId)
+        .query('SELECT PasswordHash FROM DcUser WHERE UserId = @id');
+    return result.recordset[0] ? result.recordset[0].PasswordHash : null;
+}
+
+async function setPassword(userId, hash) {
+    const pool = await getPool();
+    await pool.request()
+        .input('id', sql.Int, userId)
+        .input('hash', sql.VarChar(255), hash)
+        .query(`UPDATE DcUser SET PasswordHash = @hash, SysUpdatedAt = SYSDATETIME()
+                WHERE UserId = @id`);
+}
+
 module.exports = {
+    getProfile, updateContacts, getPasswordHash, setPassword,
     findByEmail, getRoles, loginFailed, loginSuccess, getEmployeeInfo, findPerson,
     insertUser, addRole, addPatientCard, registerPatient,
     getAllUsers, setActive, getStaffRoles, createEmployee
