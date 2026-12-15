@@ -21,7 +21,12 @@
         <td><%= formatDate(a.WorkDate) %> <%= a.StartTime %></td>
         <td><%= a.DoctorName %><br><small><%= a.Specialty %></small></td>
         <td><%= a.HospitalName %><br><small>каб. <%= a.Cabinet %></small></td>
-        <td><span class="status <%= statusClass(a.StatusId) %>"><%= a.StatusName %></span></td>
+        <td>
+            <span class="status <%= statusClass(a.StatusId) %>"><%= a.StatusName %></span>
+            <% if (a.MovedFromDate) { %>
+                <br><small class="muted">перенесено з <%= formatDate(a.MovedFromDate) %> <%= a.MovedFromTime %></small>
+            <% } %>
+        </td>
         <td>
             <% if (a.StatusId === 1 && a.IsFuture === 1) { %>
                 <a href="/my/<%= a.AppointmentId %>/move">Перенести</a>

@@ -131,7 +131,9 @@ async function getByPatient(patientUserId) {
                        h.Name AS HospitalName, doc.Cabinet,
                        CASE WHEN s.WorkDate > CAST(GETDATE() AS DATE)
                               OR (s.WorkDate = CAST(GETDATE() AS DATE) AND ts.StartTime > CAST(GETDATE() AS TIME))
-                            THEN 1 ELSE 0 END AS IsFuture
+                            THEN 1 ELSE 0 END AS IsFuture,
+                       CONVERT(varchar(10), ps.WorkDate, 23) AS MovedFromDate,
+                       CONVERT(varchar(5), pts.StartTime, 108) AS MovedFromTime
                 FROM Appointment a
                 JOIN DcAppointmentStatus st ON st.StatusId = a.StatusId
                 JOIN TimeSlot ts ON ts.SlotId = a.SlotId
@@ -141,7 +143,10 @@ async function getByPatient(patientUserId) {
                 JOIN DcSpecialty sp ON sp.SpecialtyId = doc.SpecialtyId
                 JOIN DcUser du ON du.UserId = e.UserId
                 JOIN DcHospital h ON h.HospitalId = e.HospitalId
-                WHERE a.PatientUserId = @p
+                LEFT JOIN Appointment pa ON pa.AppointmentId = a.RescheduledFromId
+                LEFT JOIN TimeSlot pts ON pts.SlotId = pa.SlotId
+                LEFT JOIN DoctorSchedule ps ON ps.ScheduleId = pts.ScheduleId
+                WHERE a.PatientUserId = @p AND a.StatusId <> 7
                 ORDER BY s.WorkDate DESC, ts.StartTime DESC`);
     return result.recordset;
 }
